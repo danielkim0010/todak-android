@@ -30,11 +30,11 @@ def get_db():
         db.close()
 
 def compute_stage(score: int) -> int:
-    if score >= 4000:
+    if score >= 300:
         return 4
-    elif score >= 1800:
+    elif score >= 150:
         return 3
-    elif score >= 600:
+    elif score >= 50:
         return 2
     return 1
 
