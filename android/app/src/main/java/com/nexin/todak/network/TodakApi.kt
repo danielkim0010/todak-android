@@ -87,11 +87,18 @@ interface TodakApiService {
 }
 
 object ApiClient {
-    // 배포된 백엔드 서버 주소로 변경하여 APK 빌드 (에뮬레이터 기본: http://10.0.2.2:8000)
-    var BASE_URL = "https://todak-android.onrender.com"
+    var BASE_URL = "https://todak-android.onrender.com/"
+
+    private val okHttpClient = okhttp3.OkHttpClient.Builder()
+        .connectTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
+        .readTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
+        .writeTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
+        .build()
+
     val service: TodakApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
+            .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(TodakApiService::class.java)
